@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      const base = '/petrik_kapustochkaa/'
+      const path = location.pathname.startsWith(base)
+        ? location.pathname.slice(base.length)
+        : ''
+      const requestedPath = `${path}${location.search}${location.hash}`
+      location.replace(`${base}?p=${encodeURIComponent(requestedPath)}`)
+    </script>
+  </head>
+  <body></body>
+</html>

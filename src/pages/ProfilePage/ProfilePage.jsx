@@ -3,12 +3,13 @@ import { useGameStore } from '../../store/gameStore.js'
 import { useSound } from '../../hooks/useSound.js'
 import BottomNav from '../../components/BottomNav/BottomNav.jsx'
 import SoundToggle from '../../components/SoundToggle/SoundToggle.jsx'
+import { publicAsset } from '../../utils/publicAsset.js'
 
 const evolutions = [
-  { level: 0, image: '/Images/0_lvl_petrik.png', name: 'Росток' },
-  { level: 25, image: '/Images/25_lvl_petrik.png', name: 'Капустный герой' },
-  { level: 50, image: '/Images/50_lvl_petrik.png', name: 'Супер-Петрик' },
-  { level: 100, image: '/Images/100_lvl_petrik.png', name: 'Легенда' },
+  { level: 0, image: publicAsset('Images/0_lvl_petrik.png'), name: 'Росток' },
+  { level: 25, image: publicAsset('Images/25_lvl_petrik.png'), name: 'Капустный герой' },
+  { level: 50, image: publicAsset('Images/50_lvl_petrik.png'), name: 'Супер-Петрик' },
+  { level: 100, image: publicAsset('Images/100_lvl_petrik.png'), name: 'Легенда' },
 ]
 
 export default function ProfilePage({ installed, onInstallClick }) {

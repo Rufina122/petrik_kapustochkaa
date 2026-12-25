@@ -1,16 +1,17 @@
 import { useGameStore } from '../store/gameStore.js'
+import { publicAsset } from './publicAsset.js'
 
 const soundPaths = {
-  click: '/sounds/click.mp3',
-  levelUp: '/sounds/soundsNewLevel.mp3',
-  rebirth: '/sounds/soundsNewRebitrh.mp3',
+  click: publicAsset('sounds/click.mp3'),
+  levelUp: publicAsset('sounds/soundsNewLevel.mp3'),
+  rebirth: publicAsset('sounds/soundsNewRebitrh.mp3'),
 }
 
 export const BGM_SRC = ''
 export const BGM_VOLUME_FACTOR = 0.3
 const bgmPaths = BGM_SRC
-  ? [BGM_SRC]
-  : ['/sounds/music.mp3', '/sounds/bgm.mp3', '/sounds/background.mp3']
+  ? [publicAsset(BGM_SRC)]
+  : ['music.mp3', 'bgm.mp3', 'background.mp3'].map((name) => publicAsset(`sounds/${name}`))
 
 const availability = new Map()
 const clickPool = Array.from({ length: 3 }, () => createAudio(soundPaths.click))

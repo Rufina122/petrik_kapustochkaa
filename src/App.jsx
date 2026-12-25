@@ -11,10 +11,11 @@ import { usePWAInstall } from './hooks/usePWAInstall.js'
 import { useBgm } from './hooks/useBgm.js'
 import { useGameStore } from './store/gameStore.js'
 import { playClick } from './utils/sound.js'
+import { publicAsset } from './utils/publicAsset.js'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AppShell />
     </BrowserRouter>
   )
@@ -96,7 +97,7 @@ function SplashScreen() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <img src="/Images/icon_app.png" alt="" />
+      <img src={publicAsset('Images/icon_app.png')} alt="" />
       <h1>Петрик Капусточка</h1>
       <p>Тапай · прокачивай · эволюционируй</p>
     </motion.div>
@@ -106,7 +107,7 @@ function SplashScreen() {
 function InstallBanner({ canInstall, onInstall }) {
   return (
     <aside className="pwa-install-banner" aria-label="Установка приложения">
-      <img src="/Images/icon_app.png" alt="" />
+      <img src={publicAsset('Images/icon_app.png')} alt="" />
       <div className="pwa-install-copy">
         <strong>Петрик Капусточка</strong>
         <span>{canInstall ? 'Установи игру и играй офлайн' : 'Установить приложение'}</span>

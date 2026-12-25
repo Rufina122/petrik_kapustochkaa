@@ -11,6 +11,10 @@ npm run dev
 
 Для production-сборки выполните `npm run build`, для локального просмотра сборки — `npm run preview`.
 
+## Публикация на GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` собирает проект при push в `main` и публикует `dist` на GitHub Pages. В настройках репозитория откройте **Settings → Pages** и выберите **GitHub Actions** в качестве источника публикации. После успешного запуска workflow сайт будет доступен по адресу `https://rufina122.github.io/petrik_kapustochkaa/`.
+
 ## Игровая механика
 
 - Каждый клик при наличии энергии приносит монеты с учётом прокачки и множителя перерождения, 1 XP и тратит 1 энергию.

@@ -3,7 +3,10 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const base = '/petrik_kapustochkaa/'
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -19,21 +22,21 @@ export default defineConfig({
         short_name: 'Петрик',
         description: 'Кликер с кроликом Петриком',
         lang: 'ru',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#0d0f1a',
         theme_color: '#6366f1',
         icons: [
           {
-            src: '/Images/icon_app.png',
+            src: `${base}Images/icon_app.png`,
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable',
           },
           {
-            src: '/Images/icon_app.png',
+            src: `${base}Images/icon_app.png`,
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable',

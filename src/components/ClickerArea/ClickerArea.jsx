@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useGameStore } from '../../store/gameStore.js'
 import { useSound } from '../../hooks/useSound.js'
 import { getPetrikImage } from '../../utils/getPetrikImage.js'
+import { publicAsset } from '../../utils/publicAsset.js'
 import CelebrationBurst from '../CelebrationBurst/CelebrationBurst.jsx'
 
 export default function ClickerArea() {
@@ -20,8 +21,9 @@ export default function ClickerArea() {
   const comboTimer = useRef(0)
   const spriteStage = level >= 100 ? '100' : level >= 50 ? '50' : level >= 25 ? '25' : '0'
   const sprite = getPetrikImage(level)
-  const displayedSprite = failedSprites[sprite] && sprite !== '/Images/0_lvl_petrik.png'
-    ? '/Images/0_lvl_petrik.png'
+  const fallbackSprite = getPetrikImage(0)
+  const displayedSprite = failedSprites[sprite] && sprite !== fallbackSprite
+    ? fallbackSprite
     : sprite
 
   useEffect(() => () => window.clearTimeout(comboTimer.current), [])
@@ -124,7 +126,7 @@ export default function ClickerArea() {
               exit={{ opacity: 0, scale: 0.84 }}
               transition={{ duration: 0.2 }}
               onError={() => {
-                if (displayedSprite !== '/Images/0_lvl_petrik.png') {
+                if (displayedSprite !== fallbackSprite) {
                   setFailedSprites((current) => ({ ...current, [sprite]: true }))
                 } else {
                   setFailedSprites((current) => ({ ...current, [displayedSprite]: true }))
@@ -138,7 +140,7 @@ export default function ClickerArea() {
           {particles.map((particle) => (
             <motion.img
               key={particle.id}
-              src="/Images/coin.png"
+              src={publicAsset('Images/coin.png')}
               alt=""
               initial={{ opacity: 0, scale: 0.35, x: 0, y: 0, rotate: 0 }}
               animate={{ opacity: [0, 1, 0], scale: [0.35, 1, 0.65], x: particle.drift, y: -particle.rise, rotate: particle.rotate }}
@@ -198,5 +200,5 @@ function CoinIcon() {
   const [missing, setMissing] = useState(false)
   return missing
     ? <span aria-hidden="true">🪙</span>
-    : <img src="/Images/coin.png" alt="" onError={() => setMissing(true)} className="h-5 w-5 object-contain" />
+    : <img src={publicAsset('Images/coin.png')} alt="" onError={() => setMissing(true)} className="h-5 w-5 object-contain" />
 }

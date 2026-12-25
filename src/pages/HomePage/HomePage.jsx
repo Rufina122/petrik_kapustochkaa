@@ -5,6 +5,7 @@ import { formatNumber } from '../../utils/formatNumber.js'
 import BottomNav from '../../components/BottomNav/BottomNav.jsx'
 import ClickerArea from '../../components/ClickerArea/ClickerArea.jsx'
 import SoundToggle from '../../components/SoundToggle/SoundToggle.jsx'
+import { publicAsset } from '../../utils/publicAsset.js'
 
 export default function HomePage({ installed, onInstallClick }) {
   const navigate = useNavigate()
@@ -79,7 +80,7 @@ function CoinIcon({ large = false }) {
   return missing
     ? <span aria-hidden="true">🪙</span>
     : <img
-        src="/Images/coin.png"
+        src={publicAsset('Images/coin.png')}
         alt=""
         onError={() => setMissing(true)}
         className={large ? 'balance-coin' : 'stat-coin'}
