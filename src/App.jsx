@@ -8,7 +8,6 @@ import TasksPage from './pages/TasksPage/TasksPage.jsx'
 import RebirthPage from './pages/RebirthPage/RebirthPage.jsx'
 import GlobalToast from './components/GlobalToast/GlobalToast.jsx'
 import { usePWAInstall } from './hooks/usePWAInstall.js'
-import { useBgm } from './hooks/useBgm.js'
 import { useGameStore } from './store/gameStore.js'
 import { playClick } from './utils/sound.js'
 import { publicAsset } from './utils/publicAsset.js'
@@ -25,7 +24,6 @@ function AppShell() {
   const location = useLocation()
   const { canInstall, installed, install } = usePWAInstall()
   const showToast = useGameStore((state) => state.showToast)
-  useBgm()
   const [showSplash, setShowSplash] = useState(true)
 
   useEffect(() => {
