@@ -6,6 +6,12 @@ const soundPaths = {
   rebirth: '/sounds/soundsNewRebitrh.mp3',
 }
 
+export const BGM_SRC = ''
+export const BGM_VOLUME_FACTOR = 0.3
+const bgmPaths = BGM_SRC
+  ? [BGM_SRC]
+  : ['/sounds/music.mp3', '/sounds/bgm.mp3', '/sounds/background.mp3']
+
 const availability = new Map()
 const clickPool = Array.from({ length: 3 }, () => createAudio(soundPaths.click))
 const sounds = {
@@ -70,4 +76,11 @@ export function playLevelUp() {
 
 export function playRebirth() {
   return play(sounds.rebirth)
+}
+
+export async function findBackgroundMusic() {
+  for (const path of bgmPaths) {
+    if (await isAvailable(path)) return path
+  }
+  return null
 }

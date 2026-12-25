@@ -6,7 +6,7 @@ import BottomNav from '../../components/BottomNav/BottomNav.jsx'
 import ClickerArea from '../../components/ClickerArea/ClickerArea.jsx'
 import SoundToggle from '../../components/SoundToggle/SoundToggle.jsx'
 
-export default function HomePage({ installed, canInstall, onInstallClick }) {
+export default function HomePage({ installed, onInstallClick }) {
   const navigate = useNavigate()
   const coins = useGameStore((state) => state.coins)
   const level = useGameStore((state) => state.level)
@@ -26,7 +26,7 @@ export default function HomePage({ installed, canInstall, onInstallClick }) {
         {installed ? (
           <div className="header-side-space" />
         ) : (
-          <button type="button" className="install-icon-button" onClick={onInstallClick} aria-label={canInstall ? 'Скачать приложение' : 'Как установить приложение?'} title={canInstall ? 'Скачать приложение' : 'Как установить приложение?'}>
+          <button type="button" className="install-icon-button" onClick={onInstallClick} aria-label="Установить PWA" title="Установить PWA">
             ⬇
           </button>
         )}

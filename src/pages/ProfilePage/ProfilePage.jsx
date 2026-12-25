@@ -11,7 +11,7 @@ const evolutions = [
   { level: 100, image: '/Images/100_lvl_petrik.png', name: 'Легенда' },
 ]
 
-export default function ProfilePage({ installed, canInstall, onInstallClick }) {
+export default function ProfilePage({ installed, onInstallClick }) {
   const level = useGameStore((state) => state.level)
   const totalClicks = useGameStore((state) => state.totalClicks)
   const totalCoinsEarned = useGameStore((state) => state.totalCoinsEarned)
@@ -101,13 +101,17 @@ export default function ProfilePage({ installed, canInstall, onInstallClick }) {
           </div>
         </section>
 
-        {!installed && (
-          <button type="button" className="install-profile-button mt-4 w-full" onClick={onInstallClick}>
-            {canInstall ? '📲 Скачать приложение' : '⬇ Как установить приложение?'}
-          </button>
-        )}
-
         <div className="panel mt-4 space-y-5 p-4">
+          <h2 className="font-bold">Настройки</h2>
+          {!installed && (
+            <div className="space-y-2">
+              <p className="font-semibold">Установка PWA</p>
+              <p className="muted text-sm">Нажми, чтобы открыть системное окно установки.</p>
+              <button type="button" className="install-profile-button w-full" onClick={onInstallClick}>
+                📲 Скачать приложение
+              </button>
+            </div>
+          )}
           <div className="flex items-center justify-between">
             <div>
               <p className="font-semibold">Звуковые эффекты</p>
